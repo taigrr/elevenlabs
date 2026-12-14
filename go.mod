@@ -3,7 +3,7 @@ module github.com/taigrr/elevenlabs/v2
 go 1.27.3
 
 require (
-	github.com/coder/websocket v1.8.15
+	github.com/coder/websocket v1.8.16
 	github.com/gopxl/beep/v2 v2.1.1
 )
 
