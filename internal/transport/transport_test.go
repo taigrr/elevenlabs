@@ -167,6 +167,7 @@ func TestRetryDelay(t *testing.T) {
 		{"symmetric jitter low", nil, 0, 0, 900 * time.Millisecond},
 		{"symmetric jitter high", nil, 0, 1, 1100 * time.Millisecond},
 		{"retry-after seconds", map[string]string{HeaderRetryAfter: "5"}, 0, 0, 5 * time.Second},
+		{"retry-after duration overflow", map[string]string{HeaderRetryAfter: "9223372037"}, 0, 0, 60 * time.Second},
 		{"retry-after capped", map[string]string{HeaderRetryAfter: "120"}, 0, 0, 60 * time.Second},
 		{"retry-after date", map[string]string{HeaderRetryAfter: now.Add(10 * time.Second).Format(http.TimeFormat)}, 0, 0, 10 * time.Second},
 		{"retry-after past date falls back", map[string]string{HeaderRetryAfter: now.Add(-time.Hour).Format(http.TimeFormat)}, 1, 0.5, 2 * time.Second},

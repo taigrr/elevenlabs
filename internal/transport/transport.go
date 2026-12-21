@@ -186,7 +186,8 @@ func isRetryableStatus(code int) bool {
 func retryDelay(cfg *requestconfig.Config, h http.Header, attempt int) time.Duration {
 	if ra := h.Get(HeaderRetryAfter); ra != "" {
 		if secs, err := strconv.Atoi(strings.TrimSpace(ra)); err == nil && secs > 0 {
-			return min(time.Duration(secs)*time.Second, maxRetryDelay)
+			// Cap seconds before converting to avoid overflowing time.Duration.
+			return time.Duration(min(secs, int(maxRetryDelay/time.Second))) * time.Second
 		}
 		if at, err := http.ParseTime(ra); err == nil {
 			if d := at.Sub(cfg.Now()); d > 0 {
