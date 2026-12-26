@@ -1,9 +1,9 @@
 module github.com/taigrr/elevenlabs/v2
 
-go 1.27.4
+go 1.27.5
 
 require (
-	github.com/coder/websocket v1.8.16
+	github.com/coder/websocket v1.8.17
 	github.com/gopxl/beep/v2 v2.1.1
 )
 
